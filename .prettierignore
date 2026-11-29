@@ -1,0 +1,8 @@
+.next/
+out/
+coverage/
+.claude/
+package-lock.json
+next-env.d.ts
+# 文書は手で整えた表と改行を保つため、Prettier にかけない
+*.md

@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+/* 地の文は明るい紙（暗い設定では暗い紙）。シミュレーションは、どちらでも暗い「観察装置」に置く */
+:root {
+  --bg: #f1f4f5;
+  --card: #ffffff;
+  --fg: #14191e;
+  --muted: #55606a;
+  --line: #d6dde1;
+  --accent: #0e6b66;
+  --accent-soft: #dcefed;
+  --accent-ink: #ffffff;
+  --panel-edge: #262e37;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a0d10;
+    --card: #12171c;
+    --fg: #e7ecf0;
+    --muted: #9aa6b1;
+    --line: #26303a;
+    --accent: #4fc2b9;
+    --accent-soft: #123331;
+    --accent-ink: #062321;
+    --panel-edge: #2c3641;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-ink: var(--accent-ink);
+  --color-panel-edge: var(--panel-edge);
+
+  --font-body: var(--font-biz), "Hiragino Sans", "Yu Gothic UI", Meiryo, system-ui, sans-serif;
+  --font-head: var(--font-zen), "Hiragino Sans", "Yu Gothic UI", system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* 観察装置の色は、テーマによらず同じ。耐性の段（res）は、色覚の違いでも見分けられることを確かめた並び */
+@theme {
+  --color-panel: #0f1318;
+  --color-panel-ink: #e6ebf0;
+  --color-panel-muted: #94a1ad;
+  --color-panel-grid: #1e252d;
+  --color-panel-axis: #3a4450;
+  --color-panel-tip: #1a2129;
+  --color-panel-tip-edge: #34404c;
+
+  --color-plate-0: #0c1014;
+  --color-plate-1: #11161d;
+  --color-plate-2: #161d27;
+  --color-plate-3: #1d2432;
+  --color-plate-4: #232b3d;
+
+  --color-res-0: #7f542c;
+  --color-res-1: #a76828;
+  --color-res-2: #ce7e20;
+  --color-res-3: #ef9d32;
+  --color-res-4: #fbc77c;
+}
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.75;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-head);
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
