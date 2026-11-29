@@ -7,9 +7,15 @@ updates:
       cronjob: "0 9 1,15 * *"
       timezone: "Asia/Tokyo"
     groups:
-      npm-dependencies:
-        patterns:
-          - "*"
+      npm-minor-and-patch:
+        update-types: ["minor", "patch"]
+    ignore:
+      # TypeScript 7 には、lint の typescript-eslint がまだ対応していない
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      # 型の版は、サイトを動かす Node（.nvmrc）の版に合わせる
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
