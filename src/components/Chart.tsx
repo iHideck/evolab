@@ -238,7 +238,9 @@ export function Chart({
             x={X(label.x) + (label.dx ?? 0)}
             y={Y(label.y) + (label.dy ?? 0)}
             textAnchor={label.anchor ?? "start"}
-            className={`text-[11px] ${label.strong ? "fill-panel-ink" : "fill-panel-muted"}`}
+            strokeWidth={3}
+            paintOrder="stroke"
+            className={`stroke-panel text-[11px] ${label.strong ? "fill-panel-ink" : "fill-panel-muted"}`}
           >
             {label.text}
           </text>
