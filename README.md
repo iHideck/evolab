@@ -1,6 +1,8 @@
 # 耐性進化ラボ
 
-大腸菌とショウジョウバエが、薬への耐性を得ていく進化を、動くシミュレーションとグラフで学ぶサイトです。GitHub Pages で公開します。
+大腸菌とショウジョウバエが、薬への耐性を得ていく進化を、動くシミュレーションとグラフで学ぶサイトです。
+
+サイト: https://ihideck.github.io/evolab/
 
 ## できること
 
@@ -26,6 +28,8 @@
 | `make check` | lint・型・整形・単体テスト・静的書き出しのビルドを流す（CI と同じ） |
 | `make format` | 書式を整える |
 | `make build` | サイトを `out/` に書き出す |
+
+main に入ると、GitHub Actions（`.github/workflows/pages.yml`）が `out/` を GitHub Pages に出す。
 
 ## ドキュメント
 
