@@ -45,7 +45,7 @@
   --font-mono: var(--font-plex), ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* 観察装置の色は、テーマによらず同じ。耐性の段（res）は、色覚の違いでも見分けられることを確かめた並び */
+/* 観察装置の色は、テーマによらず同じ。データの色（耐性の段・皿の帯）は src/lib/palette.ts にある */
 @theme {
   --color-panel: #0f1318;
   --color-panel-ink: #e6ebf0;
@@ -54,18 +54,6 @@
   --color-panel-axis: #3a4450;
   --color-panel-tip: #1a2129;
   --color-panel-tip-edge: #34404c;
-
-  --color-plate-0: #0c1014;
-  --color-plate-1: #11161d;
-  --color-plate-2: #161d27;
-  --color-plate-3: #1d2432;
-  --color-plate-4: #232b3d;
-
-  --color-res-0: #7f542c;
-  --color-res-1: #a76828;
-  --color-res-2: #ce7e20;
-  --color-res-3: #ef9d32;
-  --color-res-4: #fbc77c;
 }
 
 body {

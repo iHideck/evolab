@@ -31,7 +31,8 @@ export const chapters: readonly Chapter[] = [
     title: "濃さの階段をのぼる",
     organism: "大腸菌",
     topic: "MEGA-plate",
-    status: "planned",
+    status: "published",
+    slug: "mega-plate",
   },
   {
     number: 4,
