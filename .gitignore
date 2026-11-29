@@ -1,0 +1,19 @@
+# 依存
+node_modules/
+
+# Next.js のビルドと書き出し
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+
+# テストの結果
+coverage/
+playwright-report/
+test-results/
+
+# 手元の設定
+.DS_Store
+.env*.local
+.tool-versions
+.claude/settings.local.json
