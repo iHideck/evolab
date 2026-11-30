@@ -39,7 +39,8 @@ export const chapters: readonly Chapter[] = [
     title: "通れる道はわずか",
     organism: "大腸菌",
     topic: "5つの変異の組み合わせ",
-    status: "planned",
+    status: "published",
+    slug: "mutational-paths",
   },
   {
     number: 5,
