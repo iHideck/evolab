@@ -17,7 +17,8 @@ export const chapters: readonly Chapter[] = [
     title: "耐性は先に生まれている",
     organism: "大腸菌",
     topic: "ルリアとデルブリュックの実験",
-    status: "planned",
+    status: "published",
+    slug: "fluctuation-test",
   },
   {
     number: 2,
