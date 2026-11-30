@@ -25,7 +25,8 @@ export const chapters: readonly Chapter[] = [
     title: "薬が選ぶ",
     organism: "大腸菌",
     topic: "フラスコの中の自然選択",
-    status: "planned",
+    status: "published",
+    slug: "drug-selection",
   },
   {
     number: 3,
