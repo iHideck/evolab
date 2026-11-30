@@ -204,26 +204,15 @@ export function Chart({
           />
         ))}
         {rules.map((rule) => (
-          <g key={rule.label}>
-            <line
-              x1={padLeft}
-              x2={width - PAD.right}
-              y1={Y(rule.y)}
-              y2={Y(rule.y)}
-              strokeDasharray="4 3"
-              className="stroke-panel-muted"
-            />
-            <text
-              x={width - PAD.right}
-              y={Y(rule.y) - 5}
-              textAnchor="end"
-              strokeWidth={3}
-              paintOrder="stroke"
-              className="fill-panel-muted stroke-panel text-[11px]"
-            >
-              {rule.label}
-            </text>
-          </g>
+          <line
+            key={rule.label}
+            x1={padLeft}
+            x2={width - PAD.right}
+            y1={Y(rule.y)}
+            y2={Y(rule.y)}
+            strokeDasharray="4 3"
+            className="stroke-panel-muted"
+          />
         ))}
         {markers.map((m, i) => (
           <g key={`${m.label}-${i}`}>
@@ -271,6 +260,20 @@ export function Chart({
             </g>
           );
         })}
+        {/* 目印の線の名前は、データの線が重なっても読めるように、線のあとに描く */}
+        {rules.map((rule) => (
+          <text
+            key={rule.label}
+            x={width - PAD.right}
+            y={Y(rule.y) - 5}
+            textAnchor="end"
+            strokeWidth={3}
+            paintOrder="stroke"
+            className="fill-panel-muted stroke-panel text-[11px]"
+          >
+            {rule.label}
+          </text>
+        ))}
         {labels.map((label, i) => (
           <text
             key={i}

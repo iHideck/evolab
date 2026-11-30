@@ -76,6 +76,18 @@ describe("Chart", () => {
     expect(html).toContain("stroke-dasharray");
   });
 
+  it("横の目印の線の名前は、データの線のあとに描く（線が重なっても読める）", () => {
+    const html = renderToStaticMarkup(
+      createElement(Chart, {
+        ...base,
+        y: count,
+        lines: [{ xs: [0, 1, 2], ys: [1e6, 1e6, 1e6], color: "#fbc77c" }],
+        rules: [{ y: 1e6, label: "目印" }],
+      }),
+    );
+    expect(html.indexOf(">目印<")).toBeGreaterThan(html.indexOf('stroke="#fbc77c"'));
+  });
+
   it("軸を指定しなければ、これまでと同じ 0〜100% の軸になる", () => {
     const html = renderToStaticMarkup(
       createElement(Chart, { ...base, areas: [{ color: "#7f542c", ys: [0.2, 0.5, 1] }] }),

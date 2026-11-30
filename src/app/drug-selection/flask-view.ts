@@ -1,4 +1,4 @@
-import type { ChartLabel, ChartRule } from "@/components/Chart";
+import type { ChartRule } from "@/components/Chart";
 import type { ChartYAxis } from "@/components/chart-scale";
 import { formatInteger, formatShare } from "@/lib/format";
 import { DEFAULT_DRUG_START_HOUR, MAX_LEVEL, MIC_FOLD, type DrugPlan } from "@/sim/flask";
@@ -70,14 +70,6 @@ export const MIC_RULES: ChartRule[] = MIC_FOLD.map((fold, level) => ({
   y: fold,
   label: `段${level} の MIC`,
 }));
-
-/**
- * Chart は、目印の線の名前を、データの線より先に描く。薬の線が名前に重なっても読めるように、
- * 同じ名前を同じ位置に、線のあとに描く labels でも描く
- */
-export function micRuleLabels(xMax: number): ChartLabel[] {
-  return MIC_RULES.map((rule) => ({ x: xMax, y: rule.y, dy: -5, anchor: "end", text: rule.label }));
-}
 
 /** 図の時間の単位。自動で上げる装置は日、ほかは時間で見る */
 export function timeUnit(plan: DrugPlan): { label: string; hoursPer: number } {

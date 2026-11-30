@@ -27,7 +27,6 @@ import {
   formatCount,
   formatFold,
   formatTime,
-  micRuleLabels,
   predictionHint,
   predictionResult,
   resistantCount,
@@ -365,7 +364,6 @@ export function DrugSelectionLab({ children }: { children?: ReactNode }) {
             height={190}
             lines={drugLines}
             rules={MIC_RULES}
-            labels={micRuleLabels(xMax)}
             markers={markers}
             tooltip={(i) => ({
               head: headOf(i),
