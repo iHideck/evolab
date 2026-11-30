@@ -39,7 +39,7 @@ function ChapterCard({ chapter }: { chapter: Chapter }) {
     </>
   );
   const box =
-    "grid h-full grid-cols-[auto_1fr] items-baseline gap-x-3 rounded-lg border px-3 py-2.5";
+    "grid h-full grid-cols-[auto_1fr] content-start items-baseline gap-x-3 rounded-lg border px-3 py-2.5";
   if (chapter.status === "planned") {
     return <div className={`${box} border-line bg-card opacity-70`}>{body}</div>;
   }
