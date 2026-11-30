@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
+import { labelWidth, yScale, type ChartYAxis } from "./chart-scale";
 
 export type ChartArea = { color: string; ys: readonly number[] };
 export type ChartLine = {
@@ -20,14 +21,32 @@ export type ChartLabel = {
   anchor?: "start" | "end";
   strong?: boolean;
 };
+/** 横に引く目印の線（「1%」など）。値は縦軸の単位で書く */
+export type ChartRule = { y: number; label: string };
 export type TooltipContent = {
   head: string;
   rows: readonly { color: string; name: string; value: string }[];
 };
 
-const PAD = { left: 40, right: 8, top: 18, bottom: 26 };
-const HEIGHT = 220;
-const Y_TICKS = [0, 0.25, 0.5, 0.75, 1];
+const PAD = { right: 8, top: 18, bottom: 26 };
+const SHARE_AXIS: ChartYAxis = { kind: "share" };
+
+type ChartProps = {
+  ariaLabel: string;
+  xs: readonly number[];
+  xMax: number;
+  xUnit: string;
+  lines?: readonly ChartLine[];
+  markers?: readonly ChartMarker[];
+  labels?: readonly ChartLabel[];
+  rules?: readonly ChartRule[];
+  height?: number;
+  tooltip: (index: number) => TooltipContent;
+} & (
+  | { y?: Extract<ChartYAxis, { kind: "share" }>; areas?: readonly ChartArea[] }
+  // 積み上げの面は、割合の軸でしか意味を持たない
+  | { y: Extract<ChartYAxis, { kind: "log" }>; areas?: never }
+);
 
 function niceStep(max: number, width: number): number {
   const target = max / Math.max(3, Math.floor(width / 70));
@@ -35,7 +54,7 @@ function niceStep(max: number, width: number): number {
 }
 
 /**
- * 縦軸が 0〜100% のグラフ。積み上げた面・線・縦の目印を描く。
+ * 縦軸が 0〜100% の割合か、10 倍ずつの対数のグラフ。積み上げた面（割合のときだけ）・線・縦と横の目印を描く。
  * 十字線は一番近い xs に吸い付き、矢印キーでも動く。値はツールチップに出る。
  */
 export function Chart({
@@ -43,22 +62,15 @@ export function Chart({
   xs,
   xMax,
   xUnit,
+  y: axis = SHARE_AXIS,
   areas = [],
   lines = [],
   markers = [],
   labels = [],
+  rules = [],
+  height = 220,
   tooltip,
-}: {
-  ariaLabel: string;
-  xs: readonly number[];
-  xMax: number;
-  xUnit: string;
-  areas?: readonly ChartArea[];
-  lines?: readonly ChartLine[];
-  markers?: readonly ChartMarker[];
-  labels?: readonly ChartLabel[];
-  tooltip: (index: number) => TooltipContent;
-}) {
+}: ChartProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(640);
   const [hover, setHover] = useState<number | null>(null);
@@ -73,8 +85,13 @@ export function Chart({
     return () => observer.disconnect();
   }, []);
 
-  const X = (x: number) => PAD.left + (x / xMax) * (width - PAD.left - PAD.right);
-  const Y = (y: number) => HEIGHT - PAD.bottom - y * (HEIGHT - PAD.top - PAD.bottom);
+  const scale = yScale(axis, PAD.top, height - PAD.bottom);
+  const Y = scale.toY;
+  const padLeft = Math.max(
+    40,
+    Math.ceil(Math.max(...scale.ticks.map((t) => labelWidth(t.label)))) + 12,
+  );
+  const X = (x: number) => padLeft + (x / xMax) * (width - padLeft - PAD.right);
   const step = niceStep(xMax, width);
   const xTicks: number[] = [];
   for (let x = 0; x <= xMax + 1e-9; x += step) xTicks.push(x);
@@ -104,7 +121,7 @@ export function Chart({
 
   function nearest(clientX: number, rect: DOMRect): number | null {
     if (xs.length === 0) return null;
-    const x = ((clientX - rect.left - PAD.left) / (width - PAD.left - PAD.right)) * xMax;
+    const x = ((clientX - rect.left - padLeft) / (width - padLeft - PAD.right)) * xMax;
     let best = 0;
     let bestDistance = Infinity;
     xs.forEach((v, i) => {
@@ -132,8 +149,8 @@ export function Chart({
         aria-label={ariaLabel}
         tabIndex={0}
         width={width}
-        height={HEIGHT}
-        viewBox={`0 0 ${width} ${HEIGHT}`}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
         className="block w-full touch-pan-y overflow-visible rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
         onPointerMove={(e: PointerEvent<SVGSVGElement>) =>
           setHover(nearest(e.clientX, e.currentTarget.getBoundingClientRect()))
@@ -142,22 +159,22 @@ export function Chart({
         onBlur={() => setHover(null)}
         onKeyDown={onKeyDown}
       >
-        {Y_TICKS.map((t) => (
-          <g key={t}>
+        {scale.ticks.map((t, i) => (
+          <g key={t.value}>
             <line
-              x1={PAD.left}
+              x1={padLeft}
               x2={width - PAD.right}
-              y1={Y(t)}
-              y2={Y(t)}
-              className={t === 0 ? "stroke-panel-axis" : "stroke-panel-grid"}
+              y1={Y(t.value)}
+              y2={Y(t.value)}
+              className={i === 0 ? "stroke-panel-axis" : "stroke-panel-grid"}
             />
             <text
-              x={PAD.left - 6}
-              y={Y(t) + 4}
+              x={padLeft - 6}
+              y={Y(t.value) + 4}
               textAnchor="end"
               className="fill-panel-muted font-mono text-[11px]"
             >
-              {Math.round(t * 100)}%
+              {t.label}
             </text>
           </g>
         ))}
@@ -167,7 +184,7 @@ export function Chart({
             <text
               key={x}
               x={X(x)}
-              y={HEIGHT - 8}
+              y={height - 8}
               textAnchor={last ? "end" : "middle"}
               className="fill-panel-muted font-mono text-[11px]"
             >
@@ -186,13 +203,35 @@ export function Chart({
             className="stroke-panel"
           />
         ))}
+        {rules.map((rule) => (
+          <g key={rule.label}>
+            <line
+              x1={padLeft}
+              x2={width - PAD.right}
+              y1={Y(rule.y)}
+              y2={Y(rule.y)}
+              strokeDasharray="4 3"
+              className="stroke-panel-muted"
+            />
+            <text
+              x={width - PAD.right}
+              y={Y(rule.y) - 5}
+              textAnchor="end"
+              strokeWidth={3}
+              paintOrder="stroke"
+              className="fill-panel-muted stroke-panel text-[11px]"
+            >
+              {rule.label}
+            </text>
+          </g>
+        ))}
         {markers.map((m, i) => (
           <g key={`${m.label}-${i}`}>
             <line
               x1={X(m.x)}
               x2={X(m.x)}
               y1={PAD.top - 4}
-              y2={HEIGHT - PAD.bottom}
+              y2={height - PAD.bottom}
               className="stroke-panel-axis"
             />
             <text
@@ -250,7 +289,7 @@ export function Chart({
             x1={hoverX}
             x2={hoverX}
             y1={PAD.top}
-            y2={HEIGHT - PAD.bottom}
+            y2={height - PAD.bottom}
             className="stroke-panel-ink opacity-60"
           />
         )}
