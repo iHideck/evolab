@@ -8,9 +8,9 @@ export const DAYS_PER_GENERATION = 10;
 export const GENOTYPE_LABELS = ["SS", "RS", "RR"] as const;
 
 export const DOMINANCE_LEVELS = [
-  { value: 0, label: "劣性" },
+  { value: 0, label: "潜性" },
   { value: 0.5, label: "中間" },
-  { value: 1, label: "優性" },
+  { value: 1, label: "顕性" },
 ] as const;
 
 export function dominanceLabel(dominance: number): string {
@@ -50,7 +50,7 @@ export function statusText(s: FlySnapshot): string {
 
 export type FlyPrediction = "faster" | "same" | "slower";
 
-/** 劣性の R の広がり方の予想に、予想の式で求めた世代数を添えて答える */
+/** 潜性の R の広がり方の予想に、予想の式で求めた世代数を添えて答える */
 export function predictionResult(prediction: FlyPrediction | null): string | null {
   if (prediction === null) return null;
   const halfway = expectedCurves(MAX_GENERATIONS).map((c) => halfwayGeneration(c.rs));
@@ -59,8 +59,8 @@ export function predictionResult(prediction: FlyPrediction | null): string | nul
   );
   return [
     prediction === "slower" ? "予想どおり。" : "予想とちがった。",
-    `灰色の予想の線で、R が半分を超えるのは、劣性で${recessive}、中間で${additive}、優性で${dominant}。`,
-    "劣性だと、R が少ないうちは、R のほとんどが RS の中にあり、SS と同じように死ぬので、選ばれにくい。「R の性質」を劣性にして、びんの中を見てみよう。",
+    `灰色の予想の線で、R が半分を超えるのは、潜性で${recessive}、中間で${additive}、顕性で${dominant}。`,
+    "潜性だと、R が少ないうちは、R のほとんどが RS の中にあり、SS と同じように死ぬので、選ばれにくい。「R の性質」を潜性にして、びんの中を見てみよう。",
   ].join("");
 }
 

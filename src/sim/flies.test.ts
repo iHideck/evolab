@@ -63,7 +63,7 @@ describe("ハエの集団", () => {
     expect(Math.abs(fixed / runs - 0.2)).toBeLessThan(3 * sd);
   });
 
-  it("R が優性なら早く広がり、劣性だと R が少ないうちはほとんど増えない", () => {
+  it("R が顕性なら早く広がり、潜性だと R が少ないうちはほとんど増えない", () => {
     const half = (dominance: number) =>
       firstGenerationAtLeast(expectedTrajectory(0.02, spray(dominance), 80), 0.5);
     expect(half(1)).toBeLessThanOrEqual(half(0.5));
@@ -71,7 +71,7 @@ describe("ハエの集団", () => {
     expect(half(0)).toBeGreaterThanOrEqual(15);
   });
 
-  it("R が優性だと、最後に残った S が RS に隠れて、90% を超えるのが中間より遅い", () => {
+  it("R が顕性だと、最後に残った S が RS に隠れて、90% を超えるのが中間より遅い", () => {
     const most = (dominance: number) =>
       firstGenerationAtLeast(expectedTrajectory(0.02, spray(dominance), 80), 0.9);
     expect(most(1)).toBeGreaterThan(most(0.5));

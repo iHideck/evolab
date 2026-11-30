@@ -393,11 +393,11 @@ export function FlyLab({ children }: { children?: ReactNode }) {
 
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(300px,100%),1fr))] gap-4">
         <Prediction<FlyPrediction>
-          question="R が劣性（RS は SS と同じように死ぬ）なら、優性のときと比べて、R が広がるのは。"
+          question="R が潜性（RS は SS と同じように死ぬ）なら、顕性のときと比べて、R が広がるのは。"
           choices={[
-            { value: "faster", label: "優性より速い" },
+            { value: "faster", label: "顕性より速い" },
             { value: "same", label: "同じくらい" },
-            { value: "slower", label: "優性より遅い" },
+            { value: "slower", label: "顕性より遅い" },
           ]}
           selected={prediction}
           onSelect={setPrediction}

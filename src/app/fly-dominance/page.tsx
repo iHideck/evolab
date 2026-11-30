@@ -20,7 +20,7 @@ export default function FlyDominancePage() {
         <p className="max-w-[40em] font-head text-[17px] font-bold">
           <span className="mr-1.5 text-accent">問い</span>
           殺虫剤を毎世代まく。耐性の遺伝子 R が初めは 2% のとき、何世代で半分を超えるか。R
-          が優性か劣性かで違うか。
+          が顕性か潜性かで違うか。
         </p>
       </header>
 
@@ -30,11 +30,15 @@ export default function FlyDominancePage() {
           <ul className="grid list-disc gap-1.5 pl-5">
             <li>ハエは遺伝子を 2 つずつ持つ。組み合わせは SS・RS・RR の 3 通り。</li>
             <li>
-              劣性だと、RS は SS と同じように死ぬ。R が少ないうちは、R のほとんどが RS
+              RS で R の性質が表に出るとき、R は顕性。出ないとき、R
+              は潜性。前は優性・劣性と呼んだが、優れている・劣っているという意味ではない。
+            </li>
+            <li>
+              潜性だと、RS は SS と同じように死ぬ。R が少ないうちは、R のほとんどが RS
               の中にあるので、選ばれにくい。偶然で消えることも多い。
             </li>
             <li>
-              優性だと、最初は速い。ただし最後に残った S が RS の中に隠れて、なかなか消えない。
+              顕性だと、最初は速い。ただし最後に残った S が RS の中に隠れて、なかなか消えない。
             </li>
             <li>大腸菌は遺伝子を 1 つずつしか持たないので、この「隠れる」ことが起きない。</li>
           </ul>
@@ -78,7 +82,7 @@ export default function FlyDominancePage() {
       <p className="text-[13px] text-muted">
         この章のモデル: 1 つの遺伝子座に S と
         R。毎世代、決まった数のハエが任意交配で生まれ、殺虫剤で SS の 8 割が死ぬ。RS が死ぬ割合は R
-        の性質で変わる（劣性は SS と同じ、中間は半分、優性は RR と同じ）。R には代償がある（RR は
+        の性質で変わる（潜性は SS と同じ、中間は半分、顕性は RR と同じ）。R には代償がある（RR は
         5%、RS は 2.5% 生き残りにくい）。びんには、選んだ 120 匹だけを描く。
       </p>
     </main>
