@@ -64,6 +64,7 @@ export const chapters: readonly Chapter[] = [
     title: "広がりを遅らせる作戦",
     organism: "大腸菌とハエ",
     topic: "薬の併用・避難所（リフュージ）",
-    status: "planned",
+    status: "published",
+    slug: "delaying-resistance",
   },
 ];
