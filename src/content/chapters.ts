@@ -57,7 +57,8 @@ export const chapters: readonly Chapter[] = [
     title: "耐性の代償と、消えにくさ",
     organism: "大腸菌とハエ",
     topic: "薬をやめたあと",
-    status: "planned",
+    status: "published",
+    slug: "cost-of-resistance",
   },
   {
     number: 7,
