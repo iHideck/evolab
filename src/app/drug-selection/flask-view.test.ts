@@ -12,7 +12,6 @@ import {
   countAxisLabel,
   formatCount,
   formatFold,
-  micRuleLabels,
   predictionHint,
   predictionResult,
   reboundOf,
@@ -80,7 +79,7 @@ describe("3 つのグラフ", () => {
 });
 
 describe("薬の濃さのグラフ", () => {
-  it("段ごとの MIC の名前は、目印の線と同じ位置に、薬の線より後にも描く", () => {
+  it("段ごとの MIC の名前は、1 つずつ、薬の線より後に描く", () => {
     const html = renderToStaticMarkup(
       createElement(Chart, {
         ariaLabel: "",
@@ -91,17 +90,15 @@ describe("薬の濃さのグラフ", () => {
         y: DRUG_AXIS,
         lines: [{ xs: [0, 96], ys: [2, 2], color: "#5b9bd5" }],
         rules: MIC_RULES,
-        labels: micRuleLabels(96),
       }),
     );
     const line = html.indexOf('stroke="#5b9bd5"');
     for (const rule of MIC_RULES) {
       const found = [...html.matchAll(/<text x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)<\/text>/g)]
         .filter((m) => m[3] === rule.label)
-        .map((m) => ({ at: m.index, position: `${m[1]},${m[2]}` }));
-      expect(found, rule.label).toHaveLength(2);
-      expect(found[1]?.position, rule.label).toBe(found[0]?.position);
-      expect(found[1]?.at ?? 0, rule.label).toBeGreaterThan(line);
+        .map((m) => ({ at: m.index }));
+      expect(found, rule.label).toHaveLength(1);
+      expect(found[0]?.at ?? 0, rule.label).toBeGreaterThan(line);
     }
   });
 });
