@@ -45,7 +45,7 @@ export const chapters: readonly Chapter[] = [
     number: 5,
     title: "ハエは遺伝子を2つ持つ",
     organism: "ショウジョウバエ",
-    topic: "優性と劣性",
+    topic: "顕性と潜性",
     status: "published",
     slug: "fly-dominance",
   },

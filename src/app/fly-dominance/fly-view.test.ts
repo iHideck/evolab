@@ -3,7 +3,7 @@ import { FlyRun } from "./fly-run";
 import { expectedCurves, halfwayGeneration, predictionResult, statusText } from "./fly-view";
 
 describe("予想の線", () => {
-  it("R が半分を超えるのは、優性・中間が早く、劣性は遅い", () => {
+  it("R が半分を超えるのは、顕性・中間が早く、潜性は遅い", () => {
     const [recessive, additive, dominant] = expectedCurves(60).map((c) => halfwayGeneration(c.rs));
     expect(dominant).not.toBeNull();
     expect(additive).not.toBeNull();
@@ -22,7 +22,7 @@ describe("予想と結果", () => {
     const [recessive] = expectedCurves(60).map((c) => halfwayGeneration(c.rs));
     const text = predictionResult("slower") ?? "";
     expect(text).toMatch(/^予想どおり。/);
-    expect(text).toContain(`劣性で約 ${recessive} 世代`);
+    expect(text).toContain(`潜性で約 ${recessive} 世代`);
     expect(predictionResult("faster")).toMatch(/^予想とちがった。/);
   });
 });

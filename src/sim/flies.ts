@@ -8,7 +8,7 @@ export type GenotypeCounts = readonly [ss: number, rs: number, rr: number];
 export type SelectionParams = {
   /** 殺虫剤で SS が死ぬ割合 */
   kill: number;
-  /** R の優性の度合い。0 は劣性（RS は SS と同じく死ぬ）、1 は優性（RS は RR と同じく生き残る） */
+  /** R の顕性の度合い。0 は潜性（RS は SS と同じく死ぬ）、1 は顕性（RS は RR と同じく生き残る） */
   dominance: number;
   /** RR が背負う代償。RS はその半分 */
   cost: number;
